@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квест - Нарния</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      text-align: center;
+      color: #2b2b2b;
+      background: linear-gradient(#dcefff, #ffffff);
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .card {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 35px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #b8d8f0;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(80, 120, 160, 0.35);
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #234b6d;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 22px;
+      color: #5a6f82;
+      margin-bottom: 30px;
+    }
+
+    .snow {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #234b6d;
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 14px;
+      font-size: 20px;
+      width: 85%;
+      max-width: 520px;
+      border-radius: 12px;
+      border: 2px solid #9dbbd3;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 14px 28px;
+      font-size: 20px;
+      border-radius: 12px;
+      border: none;
+      background: #7b2f2f;
+      color: white;
+      cursor: pointer;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: bold;
+      box-shadow: 0 5px 0 #501d1d;
+    }
+
+    button:hover {
+      background: #963b3b;
+    }
+
+    #result {
+      margin-top: 28px;
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1.5;
+      color: #7b2f2f;
+    }
+
+    .footer {
+      margin-top: 35px;
+      font-size: 18px;
+      color: #5a6f82;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="snow">❄️ 🕯️ 🦁 ❄️</div>
+
+    <h1>Квест - Нарния</h1>
+
+    <p class="subtitle">
+      Чтобы спасти Нарнию введите заклятие.
+    </p>
+
+    <h2>Напишите сюда заклятие:</h2>
+
+    <input id="passwordInput" type="text" placeholder="Введите заклятие">
+
+    <br>
+
+    <button onclick="checkPassword()">Проверить</button>
+
+    <div id="result"></div>
+
+  </div>
+
+  <script>
+    const correctPassword = "Нарния свободна";
+
+    const videoLink = "https://youtu.be/eKxxtv5vig4";
+
+    function normalizeText(text) {
+      return text
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function checkPassword() {
+      const userText = document.getElementById("passwordInput").value;
+
+      if (normalizeText(userText) === normalizeText(correctPassword)) {
+        window.location.href = videoLink;
+      } else {
+        document.getElementById("result").innerHTML =
+          "❌ Заклятие не сработало! Теперь вы будете мечтать об этом рахат лукуме с утра до вечера! Или попробуйте сложить заклинание еще раз!";
+      }
+    }
+  </script>
+
+</body>
+</html>
